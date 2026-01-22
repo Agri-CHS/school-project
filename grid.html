@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Layout Example</title>
+    <style>
+         body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; 
+            color: #333;
+            line-height: 1.6; 
+            justify-content: center;
+       }
+         header {
+        background: blueviolet;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        justify-content: center;
+       }
+          .section {
+        padding: 40px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        background: black;
+        justify-content: center;
+       }
+         .img-center {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+         }
+          .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: pink;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+         .flex-container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background:white;
+            justify-content: center;
+         }
+         .flex-items {
+            flex: 1;
+            padding: 20px;
+            background: #4caf50;
+            color: red;
+            text-align: center;
+            border-radius: 10px;
+         }
+         .grid-container{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+            margin-top:40px ; 
+            padding: 20px;
+            background: local;
+            justify-content: center;  
+
+         }
+         .grid-item{
+            padding: 20px;
+            background: #e0e0e0;
+            color: red;
+            border-radius: 10px;
+
+         }
+    
+    </style>
+</head>
+<body>
+    <header>
+        <h1>welcome to my simple website</h1>
+        <p>Learning flexbox and grid layout</p>
+    </header>
+    <section  id="about this" class="section">
+    <h2>learning flex layout and grid</h2>
+    <div class="product-card">
+         <img src="flex.png" alt="flex and grid" width="600" height="300">
+        <H2>about this learning</H2>
+        <p>this section is created using <strong> Flexbox</strong>flex helps to arrange text and images side by side in a clean, responsive layout.</p>
+        <p>you can replace this text and image with your real content</p>
+    </div>
+    </section>
+    <section id="flex" class="section">
+    <div class="flex-container">
+        <div class="flex-item">hello</div>
+        <div class="flex-item">wait a damn minute</div>
+        <div class="flex-item">you study ACMP</div>
+        </section>
+
+    </div> 
+    <div class="grid-container">
+      <h2>learning grid layout</h2>  
+        <div class="grid-item">learning grid layout is fun</div>
+        <div class="grid-item">where are you learning from?</div>
+        <div class="grid-item">are you in Egerton?</div>
+        <div class="grid-item">or should i mind my bussines</div>
+        <div class="grid-item">wait you also study ACMP</div>
+        <div class="grid-item">me too!</div>
+    </div>
+</body>
+</html>

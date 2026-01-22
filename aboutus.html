@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Crops, Horticulture & Soils - Egerton University</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #4CAF50;
+        }
+        .section {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .section h2 {
+            cursor: pointer;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .content {
+            display: none;
+            padding: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Department of Crops, Horticulture & Soils (CHS)</h1>
+        <p>Egerton University</p>
+    <div>
+               <img src="https://www.egerton.ac.ke/images/logos/eu_mobile_logo.png" alt="Egerton University Logo">
+    </div>
+    </header>
+    <div class="container">
+        <div class="section">
+            <h2 onclick="toggleContent('about')">About</h2>
+            <div id="about" class="content">
+                <p>The Department of Crops, Horticulture & Soils (CHS) at Egerton University is a powerhouse of education, research, farmer extension, and innovation. It offers BSc, MSc, and PhD programmes in crops, horticulture, and soil sciences; drives cutting-edge research; partners with initiatives like AGRA-KSPI and TAGDev; and directly supports farmers and communities through extension services.</p>
+            </div>
+        </div>
+        <div class="section">
+            <h2 onclick="toggleContent('programmes')">Programmes</h2>
+            <div id="programmes" class="content">
+                <p>We offer a range of academic programmes:</p>
+                <ul>
+                    <li>BSc in Crops, Horticulture, and Soil Sciences</li>
+                    <li>MSc in Crops, Horticulture, and Soil Sciences</li>
+                    <li>PhD in Crops, Horticulture, and Soil Sciences</li>
+                </ul>
+            </div>
+        </div>
+        <div class="section">
+            <h2 onclick="toggleContent('research')">Research</h2>
+            <div id="research" class="content">
+                <p>The department drives cutting-edge research in crops, horticulture, and soil sciences to advance agricultural knowledge and practices.</p>
+            </div>
+        </div>
+        <div class="section">
+            <h2 onclick="toggleContent('partnerships')">Partnerships</h2>
+            <div id="partnerships" class="content">
+                <p>We partner with initiatives such as AGRA-KSPI and TAGDev to enhance agricultural development and innovation.</p>
+            </div>
+        </div>
+        <div class="section">
+            <h2 onclick="toggleContent('extension')">Extension Services</h2>
+            <div id="extension" class="content">
+                <p>Direct support is provided to farmers and communities through extension services, promoting sustainable practices and innovation.</p>
+            </div>
+        </div>
+        <button onclick="showAlert()">Learn More</button>
+    </div>
+    <footer>
+        <p>&copy; 2025 Department of <i>CHS</i> Egerton University. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleContent(id) {
+            var content = document.getElementById(id);
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+
+        function showAlert() {
+            alert("For more information, visit Egerton University's official website!");
+        }
+    </script>
+</body>
+</html>

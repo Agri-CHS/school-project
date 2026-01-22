@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of Crops, Horticulture & Soil Science | Egerton University</title>
+
+<style>
+body {margin:0; font-family: Arial, sans-serif; background:white;}
+a {text-decoration:none;}
+
+.primary-header {
+    background:darkgreen; color:white; padding:8px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    position:fixed; width:100%; top:0; z-index:1000; font-size:14px;
+}
+.primary-left, .primary-right {display:flex; gap:15px;}
+.primary-left a, .primary-right a {color:white;}
+
+.main-header {
+    background:darkgreen; color:white; padding:12px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    position:fixed; width:100%; top:40px; z-index:999;
+}
+.header-left {display:flex; align-items:center; gap:12px;}
+.header-left img {width:55px; height:55px;}
+.dept-title {font-size:17px; font-weight:bold;}
+
+.nav-menu ul {list-style:none; display:flex; gap:15px; margin:0; padding:0;}
+.nav-menu a {color:white; padding:8px 10px;}
+.nav-menu a:hover {background:rgba(255,255,255,0.15); border-radius:4px;}
+
+.hero {
+    margin-top:140px; height:450px;
+    background:url('Hero.jpg') center/cover no-repeat;
+    position:relative; display:flex; align-items:center; justify-content:center;
+}
+.hero-overlay {background:rgba(0,0,0,0.55); position:absolute; width:100%; height:100%;}
+.hero-text {color:white; position:relative; text-align:center; max-width:900px; padding:20px;}
+.hero-text h2 {font-size:42px; color:#1aff1a;}
+.hero-text p {font-size:20px; line-height:1.6;}
+
+.section {
+    max-width:1100px; margin:50px auto; padding:25px;
+}
+h2 {text-align:center; color:#0a751a; margin-bottom:25px;}
+
+.flex-area {display:flex; gap:20px; flex-wrap:wrap; justify-content:center;}
+
+.card {
+    width:300px; background:white; padding:15px;
+    border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+.card img {width:100%; height:180px; object-fit:cover; border-radius:6px;}
+.card h3 {color:#004d11; margin-top:12px;}
+.card p {font-size:14px;}
+
+.about-horizontal {display:flex; gap:30px; align-items:center; flex-wrap:wrap;}
+.about-text {flex:1; line-height:1.8; font-size:15px;}
+
+.edu-slider {width:350px; height:230px; overflow:hidden; border-radius:10px;}
+.edu-slider img {width:100%; height:100%; object-fit:cover;}
+
+.stats .card {width:250px;}
+
+footer {
+    background:#0a751a; color:white;
+    padding:40px; text-align:center; margin-top:50px;
+}
+
+@media(max-width:900px){
+    .nav-menu{display:none;}
+    .dept-title{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="primary-header">
+    <div class="primary-left">
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+    </div>
+    <div class="primary-right">
+        <a href="#">Admin Login</a>
+    </div>
+</div>
+
+<!-- MAIN HEADER -->
+<div class="main-header">
+    <div class="header-left">
+        <img src="logo2.png">
+        <div class="dept-title">CHSS Department</div>
+    </div>
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Students</a></li>
+            <li><a href="#">Research</a></li>
+            <li><a href="#">Staff</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+        <h2>Excellence in Crop, Horticulture & Soil Science</h2>
+        <p>
+            Shaping the future of sustainable agriculture through quality education,
+            innovative research, and community engagement.
+        </p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+<h2>Education for Human Greatness</h2>
+<p>
+The Department of Crops, Horticulture & Soil Science (CHSS) is one of the oldest and most
+important departments in the Faculty of Agriculture at Egerton University.
+The department plays a central role in training agricultural professionals,
+conducting impactful research, and supporting Kenya’s food security agenda.
+</p>
+<p>
+Our programs integrate crop science, soil management, horticulture technologies,
+climate-smart agriculture, agribusiness, and environmental conservation.
+Graduates from the department serve in government institutions, NGOs,
+research centers, agribusiness firms, and farming communities across Africa.
+</p>
+</div>
+
+<!-- PROGRAMS -->
+<div class="section">
+<h2>Academic Programs</h2>
+<div class="flex-area">
+    <div class="card">
+        <img src="bsc.jpg">
+        <h3>Undergraduate Programs</h3>
+        <p>BSc Crop Science, BSc Horticulture and related agriculture programs.</p>
+    </div>
+    <div class="card">
+        <img src="msc.jpg">
+        <h3>Postgraduate Programs</h3>
+        <p>MSc and PhD programs in Crop Science, Soil Science & Horticulture.</p>
+    </div>
+    <div class="card">
+        <img src="short.jpg">
+        <h3>Short Courses</h3>
+        <p>Professional training for farmers, extension officers and agribusiness experts.</p>
+    </div>
+</div>
+</div>
+
+<!-- FACILITIES -->
+<div class="section">
+<h2>Facilities & Resources</h2>
+<div class="flex-area">
+    <div class="card">
+        <img src="lab.jpg">
+        <h3>Modern Laboratories</h3>
+        <p>Advanced soil, plant and horticulture laboratories.</p>
+    </div>
+    <div class="card">
+        <img src="greenhouse.jpg">
+        <h3>Greenhouses</h3>
+        <p>Controlled environments for crop trials and breeding.</p>
+    </div>
+    <div class="card">
+        <img src="farm.jpg">
+        <h3>Research Farms</h3>
+        <p>Extensive university farms supporting field-based learning.</p>
+    </div>
+</div>
+</div>
+
+<!-- WHY US -->
+<div class="section">
+<h2>Why Study With Us</h2>
+<div class="about-horizontal">
+    <div class="about-text">
+        ✔ Experienced academic staff<br>
+        ✔ Practical and field-based learning<br>
+        ✔ Strong industry linkages<br>
+        ✔ Focus on climate-smart agriculture<br>
+        ✔ High graduate employability
+    </div>
+    <div class="edu-slider">
+        <img src="students.jpg">
+    </div>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="section stats">
+<h2>Our Impact</h2>
+<div class="flex-area">
+    <div class="card"><h3>50+ Years</h3><p>Agricultural Excellence</p></div>
+    <div class="card"><h3>1,000+</h3><p>Graduates Worldwide</p></div>
+    <div class="card"><h3>30+</h3><p>Active Research Projects</p></div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>Egerton University – Department of Crops, Horticulture & Soil Science</h3>
+<p>Njoro Campus | Email: chss@egerton.ac.ke | Phone: +254 XXX XXX XXX</p>
+<p>&copy; 2025 Egerton University. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

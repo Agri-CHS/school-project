@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Resources</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f7f2;
+  margin: 0;
+  padding: 0;
+}
+logo2{
+ background-color: #2e7d32;
+ }
+
+.header {
+  background: #2e7d32;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+.container {
+  width: 90%;
+  margin: auto;
+  padding: 20px 0;
+}
+.section-title {
+  font-size: 24px;
+  margin-top: 30px;
+  color: #1b5e20;
+}
+.calendar-wrapper {
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.calendar-header {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.calendar-grid div {
+  padding: 8px 0;
+  background: #e8f5e9;
+  border-radius: 4px;
+}
+
+.calendar-grid div.event {
+  background: #43a047;
+  color: white;
+  font-weight: bold;
+}
+
+.calendar-description {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.calendar-description ul {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.resource-box {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.resource-box h3 {
+  margin: 0 0 10px;
+}
+.photo-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.photo-row img {
+  width: 50%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+@media (max-width: 768px) {
+  .photo-row {
+    flex-direction: column;
+  }
+  .photo-row img {
+    width: 100%;
+    max-height: 260px;
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #43a047;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.button:hover {
+  background: lightgreen;
+
+}
+.footer {
+  background: #2e7d32;
+  color:white;
+  padding:20px 0;
+  margin-top:40px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="header">
+    Student Resources
+</div>
+
+<div class="container">
+  <div class="section-title">Introduction:</div>
+<p style="text-align:center; font-size:18px; margin-top:20px;">
+Welcome to the Student Resources page for the Department of Agriculture and Horticulture. 
+Here you will find important handbooks, forms, course outlines, and academic advisement tools 
+to support your studies and field activities.
+These resources are designed to guide you throughout your academic journey and practical training.
+The department is commited to providing students with up-to-date materials and programme guidance.  
+</p>
+<div class="photo-row">
+  <img src="book.jpeg" alt="Books Resource Image">
+  <img src="book2.jpeg" alt="Books Resource Image">
+</div>
+<div class="section-title">Department Calendar & Key Dates</div>
+
+<div class="calendar-wrapper">
+  <div class="calendar-header">
+    <span>2025 Academic Calendar</span>
+  </div>
+  <div class="calendar-grid">
+    <div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div><div>Su</div>
+    <div></div><div></div><div>1</div><div>2</div><div class="event">3</div><div>4</div><div>5</div>
+    <div>6</div><div>7</div><div>8</div><div class="event">9</div><div>10</div><div>11</div><div>12</div>
+    <div>13</div><div class="event">14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
+    <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+    <div>27</div><div>28</div><div>29</div><div>30</div><div>31</div><div></div><div></div>
+  </div>
+</div>
+
+<div class="calendar-description">
+  <p>
+    The department calendar highlights key academic activities including field practicum schedules, internship deadlines, research proposal defenses, semester opening and closing dates of any acdemic year.
+  </p>
+  <ul>
+    <li><strong>March 4:</strong> Field Practicum Orientation</li>
+    <li><strong>June 10–14:</strong> Practicum Reporting Week</li>
+    <li><strong>July 30:</strong> Internship Applications Due</li>
+    <li><strong>October 17–18:</strong> Research Proposal Defense</li>
+    <li><strong>December 6:</strong> End of Semester</li>
+  </ul>
+</div>
+
+    
+    <div class="section-title">Handbooks</div>
+    <div class="resource-box">
+        <h3>Department Handbook</h3>
+        <a href="#" class="button">Download PDF</a>
+    </div>
+    <div class="resource-box">
+        <h3>Field Practicum Handbook</h3>
+        <a href="#" class="button">Download PDF</a>
+    </div>
+
+    <div class="section-title">Forms</div>
+    <div class="resource-box">
+        <h3>Internship Application Form</h3>
+        <a href="#" class="button">Download Form</a>
+    </div>
+    <div class="resource-box">
+        <h3>Research Project Approval Form</h3>
+        <a href="#" class="button">Download Form</a>
+    </div>
+
+    <div class="section-title">Course Outlines</div>
+    <div class="resource-box">
+        <h3>Crop Production I</h3>
+        <a href="#" class="button">View Outline</a>
+    </div>
+    <div class="resource-box">
+        <h3>Soil Science</h3>
+        <a href="#" class="button">View Outline</a>
+    </div>
+    <div class="resource-box">
+        <h3>Horticulture Techniques</h3>
+        <a href="#" class="button">View Outline</a>
+    </div>
+
+    <div class="section-title">Advisement Resources</div>
+    <div class="resource-box">
+        <h3>Academic Advisor Contacts</h3>
+        <a href="#" class="button">View Contacts</a>
+    </div>
+    <div class="resource-box">
+        <h3>Study & Career Guidance</h3>
+        <a href="#" class="button">Open Resource</a>
+    </div>
+    </div>
+  <footer class="footer">
+    <p>&COPY; 2025 Department of CHS Egerton University. All rights reserved.</p>
+  </footer>
+</body>
+</html>

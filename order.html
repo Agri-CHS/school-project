@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place Your Order - Phelisha's Cookie Shop</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #fce4ec;
+    }
+
+    .container {
+        max-width: 500px;
+        background: white;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-top: 8px solid #ff80ab;
+        text-align: center;
+    }
+
+
+    .logo {
+        max-width: 120px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        color: #ff80ab;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #e91e63;
+        display: block;
+        margin-bottom: 5px;
+        text-align: left;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 2px solid #ffd1e1;
+        border-radius: 8px;
+        background: #fff7fa;
+        font-size: 1em;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #ff80ab;
+        background: white;
+    }
+
+    button, .whatsapp-btn {
+        background: #ff80ab;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1em;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-bottom: 10px;
+    }
+
+    button:hover, .whatsapp-btn:hover {
+        background: #e91e63;
+    }
+
+    .contact-info {
+        margin-top: 15px;
+        font-size: 0.95em;
+        color: #e91e63;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #e91e63;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .success-msg {
+        display: none;
+        margin-bottom: 15px;
+        color: green;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <img src="shop.png" alt="Phelisha's Cookie Shop Logo" class="logo">
+
+    <h2>Place Your Cookie Order</h2>
+
+    <div class="success-msg" id="successMsg">Thank you! Your order has been received. ❤️</div>
+
+
+    <form id="orderForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+        <label>Your Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Your Phone Number</label>
+        <input type="tel" name="phone" placeholder="e.g. 0758032356" required>
+
+        <label>Select Cookie Type</label>
+        <select name="cookie" required>
+            <option value="">-- Choose a cookie --</option>
+            <option>Classic Chocolate Chip</option>
+            <option>Chewy Oatmeal Raisin</option>
+            <option>Signature Sugar Cookies</option>
+            <option>Rich Peanut Butter</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" placeholder="Enter quantity" required>
+
+        <label>Additional Notes</label>
+        <textarea name="notes" rows="4" placeholder="Any special request? (optional)"></textarea>
+
+        <button type="submit">Submit Order via Email</button>
+    </form>
+
+
+    <button class="whatsapp-btn" id="whatsappBtn">Send Order via WhatsApp</button>
+
+    <div class="contact-info">
+        Email: <a href="mailto:mmbonephelisha@gmail.com">mmbonephelisha@gmail.com</a><br>
+        Phone: 0758032356
+    </div>
+
+    <a href="Index.html" class="back-link">← Back to Shop</a>
+</div>
+
+<script>
+
+    const form = document.getElementById("orderForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if(response.ok) {
+                successMsg.style.display = "block";
+                form.reset();
+            } else {
+                alert("Oops! Something went wrong. Please try again.");
+            }
+        }).catch(error => {
+            alert("Oops! Something went wrong. Please try again.");
+        });
+    });
+
+
+    document.getElementById("whatsappBtn").addEventListener("click", function(){
+        const name = form.elements["name"].value || "[Name]";
+        const phone = form.elements["phone"].value || "[Phone]";
+        const cookie = form.elements["cookie"].value || "[Cookie]";
+        const quantity = form.elements["quantity"].value || "[Qty]";
+        const notes = form.elements["notes"].value || "[Notes]";
+
+        const message = `Hello Phelisha!%0A%0AMy name is ${name}%0APhone: ${phone}%0AI would like to order: ${cookie} (Qty: ${quantity})%0ANotes: ${notes}`;
+        const waNumber = "254758032356"; 
+        window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
+    });
+</script>
+
+</body>
+</html>

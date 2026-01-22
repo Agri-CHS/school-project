@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egerton University - Dept. of Crops, Horticulture & Soils</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'egerton-green': '#004b23',
+                        'egerton-dark': '#002d13',
+                        'egerton-gold': '#fdb716',
+                        'egerton-light': '#f5f5f5',
+                        'egerton-accent': '#1e3a8a', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: translateY(-20px);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-egerton-light pt-[8rem]"> 
+    <div class="fixed top-0 left-0 w-full z-50 bg-egerton-accent text-white text-sm shadow-md h-8 flex items-center justify-center">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-egerton-gold transition duration-150" aria-label="Facebook">FB</a>
+                <a href="#" class="hover:text-egerton-gold transition duration-150" aria-label="Twitter">TW</a>
+                <a href="#" class="hover:text-egerton-gold transition duration-150" aria-label="LinkedIn">IN</a>
+            </div>
+
+            <div class="flex space-x-4 font-semibold">
+                <button class="hover:text-egerton-gold transition duration-150 open-modal-btn" data-modal-target="staff-login-modal">
+                    Staff Login
+                </button>
+                <button class="hover:text-egerton-gold transition duration-150 open-modal-btn" data-modal-target="student-login-modal">
+                    Student Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <header class="fixed top-8 left-0 w-full z-50 bg-egerton-green shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            
+            
+            <div class="flex items-center space-x-3">
+            
+                <img src="logo2.png" 
+                     alt="Egerton Logo" class="h-20 w-25 ">
+                <div class="text-white">
+                    <h1 class="text-lg sm:text-xl font-extrabold leading-tight">Egerton University</h1>
+                    <p class="text-sm font-light leading-none">Dept. of Crops, Horticulture & Soils</p>
+                </div>
+            </div>
+
+    
+            <nav class="hidden md:flex space-x-2 text-white font-semibold">
+                <a href="#" class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200">Home</a>
+                
+                
+                <div class="relative dropdown">
+                    <button class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200 flex items-center">
+                        University <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl bg-white text-egerton-dark ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 z-50">
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Academic Programs</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Admissions</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Research & Innovation</a>
+                    </div>
+                </div>
+
+        
+                <div class="relative dropdown">
+                    <button class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200 flex items-center">
+                        Crops <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl bg-white text-egerton-dark ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 z-50">
+                        <a href="#crops" class="block px-4 py-3 text-sm hover:bg-egerton-light">Crops Department</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Crop Breeding Research</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Pest Management</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Agronomy</a>
+                    </div>
+                </div>
+
+        
+                <div class="relative dropdown">
+                    <button class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200 flex items-center">
+                        Horticulture <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl bg-white text-egerton-dark ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 z-50">
+                        <a href="#horticulture" class="block px-4 py-3 text-sm hover:bg-egerton-light">Horticulture Dept.</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Fruit Science</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Vegetable Science</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Floriculture</a>
+                    </div>
+                </div>
+
+            
+                <div class="relative dropdown">
+                    <button class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200 flex items-center">
+                        Soils <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl bg-white text-egerton-dark ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 z-50">
+                        <a href="#soils" class="block px-4 py-3 text-sm hover:bg-egerton-light">Soils Department</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Soil Fertility</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Land & Water Mgt.</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Soil Biology</a>
+                    </div>
+                </div>
+
+                
+                <div class="relative dropdown">
+                    <button class="p-3 rounded-lg hover:bg-egerton-dark transition duration-200 flex items-center">
+                        Projects <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="dropdown-menu hidden absolute top-full left-0 mt-1 w-56 rounded-lg shadow-xl bg-white text-egerton-dark ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 z-50">
+                        <a href="#projects" class="block px-4 py-3 text-sm hover:bg-egerton-light">All Projects</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">Agra-KSPI</a>
+                        <a href="#" class="block px-4 py-3 text-sm hover:bg-egerton-light">TAGDEV</a>
+                    </div>
+                </div>
+
+                
+                <button class="p-3 rounded-lg bg-egerton-gold text-egerton-dark hover:bg-yellow-400 transition duration-200 open-modal-btn" data-modal-target="contact-modal-overlay">
+                    Contact
+                </button>
+            </nav>
+
+        
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-egerton-dark transition-all duration-300">
+            <nav class="flex flex-col space-y-1 p-4 text-white font-medium">
+                <a href="#" class="block px-3 py-2 rounded-md hover:bg-egerton-green">Home</a>
+                
+                
+                <div class="py-2">
+                    <p class="px-3 text-sm font-bold opacity-80 mb-1">University</p>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Academic Programs</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Admissions</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Research</a>
+                </div>
+                
+                
+                <div class="py-2">
+                    <p class="px-3 text-sm font-bold opacity-80 mb-1">Crops</p>
+                    <a href="#crops" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Crops Department</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Crop Breeding Research</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Pest Management</a>
+                </div>
+
+                
+                <div class="py-2">
+                    <p class="px-3 text-sm font-bold opacity-80 mb-1">Horticulture</p>
+                    <a href="#horticulture" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Horticulture Dept.</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Fruit Science</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Floriculture</a>
+                </div>
+                
+                
+                <div class="py-2">
+                    <p class="px-3 text-sm font-bold opacity-80 mb-1">Soils</p>
+                    <a href="#soils" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Soils Department</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Soil Fertility</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Land & Water Mgt.</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Soil Biology</a>
+                </div>
+                
+                
+                <div class="py-2">
+                    <p class="px-3 text-sm font-bold opacity-80 mb-1">Projects</p>
+                    <a href="#projects" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">All Projects</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">Agra-KSPI</a>
+                    <a href="#" class="block pl-6 pr-3 py-2 text-sm rounded-md hover:bg-egerton-green">TAGDEV</a>
+                </div>
+
+                <button class="mt-2 w-full px-3 py-2 text-left rounded-md bg-egerton-gold text-egerton-dark hover:bg-yellow-400 open-modal-btn" data-modal-target="contact-modal-overlay">
+                    Contact Us
+                </button>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="relative w-full h-96 flex items-center justify-center shadow-lg mb-10 overflow-hidden">
+        
+        <img src="Hero.jpg" 
+            class="absolute inset-0 w-full h-full object-cover" alt="Vibrant agricultural field and crops">
+        <div class="absolute inset-0 bg-egerton-green bg-opacity-60"></div>
+        <div class="relative text-white text-center p-4">
+            <h2 class="text-3xl sm:text-5xl font-bold mb-2 tracking-wide">
+                Welcome to the Department of Crops, Horticulture & Soils science
+            </h2>
+            <p class="text-lg sm:text-2xl font-light">
+                Crops, Horticulture, and Soil Management for a Sustainable Future
+            </p>
+        </div>
+    </div>
+
+    
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            
+            <section id="crops" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 col-span-full md:col-span-1">
+                <h3 class="text-2xl font-bold text-egerton-green mb-4 border-b pb-2">Crop Science</h3>
+            
+                <img src="https://placehold.co/600x260/3CB371/ffffff?text=Maize+Harvest+Research" 
+                
+                    class="w-full h-48 object-cover rounded-lg mb-4 shadow-md" alt="Crops Field Image">
+                <p class="text-gray-700 leading-relaxed">
+                    Our focus is on developing resilient crop varieties and sustainable farming systems to enhance food security. We cover areas from breeding and genetics to crop physiology and protection.
+                </p>
+                <a href="#" class="mt-4 inline-block text-egerton-gold hover:underline font-medium">View Programs &rarr;</a>
+            </section>
+
+        
+            <section id="horticulture" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 col-span-full md:col-span-1">
+                <h3 class="text-2xl font-bold text-egerton-green mb-4 border-b pb-2">Horticulture</h3>
+    
+                <img src="https://placehold.co/600x260/1E90FF/ffffff?text=Tomato+Greenhouse+Hydroponics" 
+                    class="w-full h-48 object-cover rounded-lg mb-4 shadow-md" alt="Horticulture Greenhouse Image">
+                <p class="text-gray-700 leading-relaxed">
+                    We specialize in the science of high-value crops, including fruits, vegetables, and ornamental plants, emphasizing protected cultivation and post-harvest technology.
+                </p>
+                <a href="#" class="mt-4 inline-block text-egerton-gold hover:underline font-medium">Explore Research &rarr;</a>
+            </section>
+
+    
+            <section id="soils" class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 col-span-full md:col-span-1">
+                <h3 class="text-2xl font-bold text-egerton-green mb-4 border-b pb-2">Soil Science</h3>
+                
+                <img src="https://placehold.co/600x260/A0522D/ffffff?text=Soil+Sampling+and+Analysis" 
+                    
+                    class="w-full h-48 object-cover rounded-lg mb-4 shadow-md" alt="Soil Analysis Image">
+                <p class="text-gray-700 leading-relaxed">
+                    Our department leads research in soil fertility, land use, water management, and combating degradation to ensure the long-term health and productivity of agricultural land.
+                </p>
+                <a href="#" class="mt-4 inline-block text-egerton-gold hover:underline font-medium">Faculty Experts &rarr;</a>
+            </section>
+        </div>
+
+        
+        <section id="projects" class="mb-16 bg-white p-8 rounded-xl shadow-2xl border-t-8 border-egerton-green">
+            <h2 class="text-3xl font-extrabold text-egerton-dark mb-8 text-center">Our Major Research Projects</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                
+                <div class="bg-egerton-light p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-egerton-green mb-2">Agra-KSPI Initiative</h3>
+                    <p class="text-gray-700 mb-4">
+                        The Alliance for a Green Revolution in Africa - Knowledge Sharing and Policy Initiative focuses on disseminating research findings and influencing agricultural policy across the continent.
+                    </p>
+                    <span class="inline-block bg-egerton-gold text-egerton-dark text-xs font-semibold px-3 py-1 rounded-full">Policy & Outreach</span>
+                    <a href="#" class="mt-4 block text-egerton-accent hover:underline font-medium">Learn More &rarr;</a>
+                </div>
+
+                <div class="bg-egerton-light p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-egerton-green mb-2">TAGDEV Program</h3>
+                    <p class="text-gray-700 mb-4">
+                        TAGDEV is a capacity building project aimed at preparing the next generation of agricultural leaders for development challenges.
+                    </p>
+                    <span class="inline-block bg-egerton-gold text-egerton-dark text-xs font-semibold px-3 py-1 rounded-full">Capacity Building</span>
+                    <a href="#" class="mt-4 block text-egerton-accent hover:underline font-medium">View Activities &rarr;</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <div class="mt-16 grid md:grid-cols-2 gap-8">
+            
+            
+            <section id="staff" class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-egerton-gold">
+                <h2 class="text-3xl font-extrabold text-egerton-green mb-6">Meet Our Staff</h2>
+                <div class="space-y-4">
+                    
+                    <div class="flex items-center space-x-4">
+                        
+                        <img src="kibe.jpg" 
+                            class="w-20 h-20 rounded-full shadow-md object-cover" alt="Professor Photo">
+                        <div>
+                            <h4 class="text-lg font-bold text-egerton-dark">Prof. Antony Mwangi</h4>
+                            <p class="text-egerton-green font-medium">Proffessor</p>
+                            <p class="text-gray-600 text-sm">Expert in sustainable crop production and food security.</p>
+                        </div>
+                    </div>
+                
+                    <div class="flex items-center space-x-4">
+                
+                        <img src="kibe.jpg" 
+                            class="w-20 h-20 rounded-full shadow-md object-cover" alt="Doctor Photo">
+                        <div>
+                            <h4 class="text-lg font-bold text-egerton-dark">Dr. Karanja</h4>
+                            <p class="text-egerton-green font-medium">Senior Lecturer, Horticultutre</p>
+                            <p class="text-gray-600 text-sm">Specializes in Olericulture.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        
+                        <img src="kibe.jpg" 
+                            class="w-20 h-20 rounded-full shadow-md object-cover" alt="Doctor Photo">
+                        <div>
+                            <h4 class="text-lg font-bold text-egerton-dark">Dr. Mirriam Charibu</h4>
+                            <p class="text-egerton-green font-medium">Researcher, Agronomy</p>
+                            <p class="text-gray-600 text-sm">Focus Crop Protection.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="mt-6 inline-block text-egerton-gold hover:underline font-medium">View Full Staff Directory &rarr;</a>
+            </section>
+            
+    
+            <section id="news-events" class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-egerton-gold">
+                <h2 class="text-3xl font-extrabold text-egerton-green mb-6">News & Events</h2>
+                <div class="space-y-5">
+                
+                    <div class="border-l-4 border-egerton-gold pl-4">
+                        <p class="text-sm font-medium text-gray-500">Dec 01, 2025</p>
+                        <h4 class="text-lg font-bold text-egerton-dark hover:underline cursor-pointer">New Drought-Resistant Maize Variety Released</h4>
+                        <p class="text-gray-600 text-sm">Our crop breeding team, led by Prof.Kibe, has successfully developed...</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-egerton-gold pl-4">
+                        <p class="text-sm font-medium text-gray-500">Dec 15, 2025 | 10:00 AM</p>
+                        <h4 class="text-lg font-bold text-egerton-dark hover:underline cursor-pointer">Annual Horticulture Symposium</h4>
+                        <p class="text-gray-600 text-sm">Join us at the main hall for a day of innovative talks and networking...</p>
+                    </div>
+                    
+                    <div class="border-l-4 border-egerton-gold pl-4">
+                        <p class="text-sm font-medium text-gray-500">Nov 28, 2025</p>
+                        <h4 class="text-lg font-bold text-egerton-dark hover:underline cursor-pointer">Soil Science Dept. Receives KES 5M Grant</h4>
+                        <p class="text-gray-600 text-sm">A new grant has been awarded to fund research in digital soil mapping...</p>
+                    </div>
+                </div>
+                <a href="#" class="mt-6 inline-block text-egerton-gold hover:underline font-medium">View All News &rarr;</a>
+            </section>
+        </div>
+    </main>
+
+
+    <footer class="mt-16 bg-egerton-dark text-egerton-light p-8 text-center shadow-inner">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <p class="text-xl font-semibold">Egerton University – Department of Crops, Horticulture & Soils</p>
+            <p class="text-sm">P.O. Box 536, Egerton, Kenya | Phone: +254 123 456 789</p>
+            <p class="text-sm">Email: <a href="mailto:vc@egerton.ac.ke" class="text-egerton-gold hover:underline">info@egerton.ac.ke</a></p>
+            <p class="text-xs pt-4 border-t border-gray-700 mt-4">© 2025 Egerton University. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <div id="status-message" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 p-4 rounded-lg text-white font-bold shadow-xl transition-opacity duration-300 hidden z-[100]" role="alert"></div>
+
+
+    <div id="contact-modal-overlay" class="modal-overlay fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center p-4">
+
+        <div id="contact-modal-content" class="modal-content bg-white p-8 rounded-xl shadow-2xl w-full max-w-xl relative">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 close-modal-btn" data-modal-target="contact-modal-overlay">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h2 class="text-3xl font-extrabold text-egerton-green mb-6 text-center">Get In Touch</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+                Have questions about our programs, research, or partnerships? Please fill out the form below.
+            </p>
+
+            <form id="contact-form" class="space-y-6">
+            
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="name" name="name" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green transition duration-150"
+                            placeholder="Phelisha">
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green transition duration-150"
+                            placeholder="phelishammbone@gmail.com">
+                </div>
+
+                <div>
+                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</LAbel>
+                    <select id="subject" name="subject" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green appearance-none bg-white transition duration-150">
+                        <option value="" disabled selected>Select a subject of inquiry</option>
+                        <option value="admissions">Admissions Inquiry</option>
+                        <option value="research">Research Collaboration</option>
+                        <option value="general">General Inquiry</option>
+                        <option value="partnership">Partnership Opportunity</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                    <textarea id="message" name="message" rows="4" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green transition duration-150"
+                                placeholder="Your detailed message..."></textarea>
+                </div>
+
+                <button type="submit" 
+                            class="w-full py-3 px-6 bg-egerton-green text-white font-bold rounded-lg shadow-md hover:bg-egerton-dark focus:outline-none focus:ring-2 focus:ring-egerton-green focus:ring-offset-2 transition duration-300 transform hover:scale-[1.01]">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="staff-login-modal" class="modal-overlay fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center p-4">
+        <div class="modal-content bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm relative">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 close-modal-btn" data-modal-target="staff-login-modal">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h2 class="text-2xl font-extrabold text-egerton-dark mb-6 text-center">Staff Login</h2>
+            <form class="space-y-4">
+                <div>
+                    <label for="staff-id" class="block text-sm font-medium text-gray-700 mb-1">Staff ID / Username</label>
+                    <input type="text" id="staff-id" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green transition duration-150">
+                </div>
+                
+                <div>
+                    <label for="staff-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="staff-password" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-green focus:border-egerton-green transition duration-150">
+                </div>
+
+                <button type="submit" 
+                            class="w-full py-3 px-6 bg-egerton-green text-white font-bold rounded-lg shadow-md hover:bg-egerton-dark focus:outline-none focus:ring-2 focus:ring-egerton-green focus:ring-offset-2 transition duration-300">
+                    Secure Login
+                </button>
+                <a href="#" class="block text-center text-sm text-egerton-accent hover:underline mt-2">Forgot Password?</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="student-login-modal" class="modal-overlay fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center p-4">
+        <div class="modal-content bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm relative">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 close-modal-btn" data-modal-target="student-login-modal">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <h2 class="text-2xl font-extrabold text-egerton-dark mb-6 text-center">Student Portal</h2>
+            <form class="space-y-4">
+                <div>
+                    <label for="student-reg" class="block text-sm font-medium text-gray-700 mb-1">Registration Number</label>
+                    <input type="text" id="student-reg" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-gold focus:border-egerton-gold transition duration-150"
+                            placeholder="AGR/001/2025">
+                </div>
+                
+                <div>
+                    <label for="student-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input type="password" id="student-password" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-egerton-gold focus:border-egerton-gold transition duration-150">
+                </div>
+
+                <button type="submit" 
+                            class="w-full py-3 px-6 bg-egerton-gold text-egerton-dark font-bold rounded-lg shadow-md hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-egerton-gold focus:ring-offset-2 transition duration-300">
+                    Login to Portal
+                </button>
+                <a href="#" class="block text-center text-sm text-egerton-accent hover:underline mt-2">Need Help?</a>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openModalBtns = document.querySelectorAll('.open-modal-btn');
+            const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+            const statusMessage = document.getElementById('status-message');
+            const contactForm = document.getElementById('contact-form');
+            
+
+            function showStatus(message, isSuccess = true) {
+                statusMessage.textContent = message;
+                statusMessage.classList.remove('hidden', 'bg-red-500', 'bg-green-600');
+                statusMessage.classList.add(isSuccess ? 'bg-green-600' : 'bg-red-500');
+                statusMessage.style.opacity = 1;
+
+                setTimeout(() => {
+                    statusMessage.style.opacity = 0;
+                    setTimeout(() => {
+                        statusMessage.classList.add('hidden');
+                    }, 300);
+                }, 4000);
+            }
+
+            function openModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('open');
+                    modal.setAttribute('aria-modal', 'true');
+                    modal.removeAttribute('aria-hidden');
+                    document.body.classList.add('overflow-hidden');
+                }
+            }
+
+            function closeModal(modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.remove('open');
+                    modal.setAttribute('aria-hidden', 'true');
+                    modal.removeAttribute('aria-modal');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            }
+
+    
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+        
+            openModalBtns.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-modal-target');
+                    if (targetId) {
+                        openModal(targetId);
+                    }
+                });
+            });
+
+            
+            closeModalBtns.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.getAttribute('data-modal-target');
+                    if (targetId) {
+                        closeModal(targetId);
+                    }
+                });
+            });
+
+
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (event) => {
+                    if (event.target === overlay) {
+                        closeModal(overlay.id);
+                    }
+                });
+            });
+
+
+            
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                
+                
+                const formData = new FormData(contactForm);
+                const name = formData.get('name');
+                const subject = formData.get('subject');
+
+            
+                closeModal('contact-modal-overlay');
+                showStatus(`Thank you, ${name}! Your message regarding "${subject}" has been received.`, true);
+
+            
+                contactForm.reset(); 
+            });
+        });
+    </script>
+</body>
+</html>
